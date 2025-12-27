@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { createMDX } from "fumadocs-mdx/next";
+import { withSentry } from "@/lib/sentry/init";
 
 const nextConfig: NextConfig = {
   images: {
@@ -33,9 +34,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     authInterrupts: true,
-  }
+  },
 };
 
 const withMDX = createMDX();
 
-export default withMDX(nextConfig);
+export default withSentry(withMDX(nextConfig));
