@@ -13,7 +13,7 @@ export const CrispChat = () => {
   }, []);
 
   useEffect(() => {
-    if (!user || isLoading) {
+    if (!user || isLoading || !crispWebsiteId) {
       return;
     }
     Crisp.user.setEmail(user.email);
