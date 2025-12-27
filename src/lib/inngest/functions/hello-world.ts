@@ -1,7 +1,10 @@
 import { inngest } from "../client";
 
 export const helloWorld = inngest.createFunction(
-  // TIP: Follow https://www.inngest.com/docs/features/inngest-functions/steps-workflows to learn more
+  // TODO: This is a sample function. You can delete it.
+  // TIP: https://docs.indiekit.pro/setup/background-jobs provides more information on how to create background jobs with Inngest.
+  // Sample Email Sequence: https://docs.indiekit.pro/setup/background-jobs#example-email-sequence-
+  
   { id: "hello-world" },
   { event: "test/hello.world" },
   async ({ event, step }) => {
