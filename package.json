@@ -149,6 +149,7 @@
       "sharp"
     ],
     "onlyBuiltDependencies": [
+      "@sentry/cli",
       "@tailwindcss/oxide",
       "argon2"
     ],
