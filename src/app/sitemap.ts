@@ -41,7 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Docs pages
   const docsPages = source.getPages().map((page) => ({
     url: `${baseUrl}/docs/${page.slugs.join("/")}`,
-    lastModified: new Date(page.data.lastModified ?? new Date()),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

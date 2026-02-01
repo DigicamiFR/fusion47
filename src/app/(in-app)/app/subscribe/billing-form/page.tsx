@@ -47,7 +47,7 @@ countriesList.sort((a, b) => a.name.localeCompare(b.name));
 const formSchema = z
   .object({
     country: z.string({
-      required_error: "Please select a country",
+      message: "Please select a country",
     }),
     state: z.string().min(1, "State is required"),
     city: z.string().min(1, "City is required"),

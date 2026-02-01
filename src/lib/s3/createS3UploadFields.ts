@@ -17,24 +17,28 @@ const createS3UploadFields = async ({
   if (!process.env.AWS_BUCKET_NAME) {
     throw new Error("AWS_BUCKET_NAME is not set");
   }
-  const params: PresignedPostOptions = {
-    Bucket: process.env.AWS_BUCKET_NAME,
-    Key: path,
-    Conditions: [],
-    Fields: {},
-    Expires: 3600,
-  };
+
+  const conditions: NonNullable<PresignedPostOptions["Conditions"]> = [];
 
   if (maxSize) {
-    params.Conditions?.push(["content-length-range", 0, maxSize]);
+    conditions.push(["content-length-range", 0, maxSize]);
   }
 
   if (contentType) {
-    params.Conditions?.push(["starts-with", "$Content-Type", contentType]);
-    params.Fields = {
-      "Content-Type": contentType,
-    };
+    conditions.push(["starts-with", "$Content-Type", contentType]);
   }
+
+  const params: PresignedPostOptions = {
+    Bucket: process.env.AWS_BUCKET_NAME,
+    Key: path,
+    Conditions: conditions,
+    Fields: contentType
+      ? {
+          "Content-Type": contentType,
+        }
+      : {},
+    Expires: 3600,
+  };
 
   const result = await createPresignedPost(s3, params);
 

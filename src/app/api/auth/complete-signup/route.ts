@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const validation = setPasswordSchema.safeParse({ password, confirmPassword });
     if (!validation.success) {
       return NextResponse.json(
-        { error: "Invalid input", details: validation.error.errors },
+        { error: "Invalid input", details: validation.error.issues },
         { status: 400 }
       );
     }

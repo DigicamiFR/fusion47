@@ -20,8 +20,4 @@ export const docs = defineDocs({
   dir: "./src/content/docs",
 });
 
-export default defineConfig({
-  mdxOptions: {
-    // MDX options
-  },
-});
+export default defineConfig();

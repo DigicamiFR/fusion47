@@ -32,7 +32,7 @@ export const PATCH = withAuthRequired(async (req, context) => {
       return NextResponse.json(
         {
           error: "Validation failed",
-          details: validationResult.error.errors,
+          details: validationResult.error.issues,
         },
         { status: 400 }
       );
